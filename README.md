@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Шаблон сайта стоматологической клиники
 
-## Getting Started
+Production-ready шаблон сайта для стоматологических клиник на рынке РФ.
 
-First, run the development server:
+## Технологии
+
+- **Next.js 14** (App Router) — SSR/SSG, SEO, Image optimization
+- **TypeScript** — типобезопасность
+- **Tailwind CSS** — стили, дизайн-токены
+- **Framer Motion** — анимации (опционально)
+- **react-hook-form + zod** — формы и валидация
+- **Radix UI** — аккордеон, диалоги
+- **Lucide Icons** — иконки
+
+## Быстрый старт
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Адаптация под клинику
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Отредактируйте `clinic.config.ts` — контакты, название, факты
+2. Добавьте контент в `src/data/` — врачи, услуги, отзывы, акции
+3. Замените изображения в `public/images/`
+4. Подробнее: см. [CUSTOMIZATION.md](./CUSTOMIZATION.md)
 
-## Learn More
+## Деплой
 
-To learn more about Next.js, take a look at the following resources:
+### Vercel (рекомендуется)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Подключите репозиторий к Vercel
+2. Добавьте переменную `NEXT_PUBLIC_SITE_URL` (URL сайта)
+3. Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Собственный сервер
 
-## Deploy on Vercel
+```bash
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Структура проекта
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+├── clinic.config.ts      # Конфигурация клиники
+├── src/
+│   ├── app/              # Страницы (App Router)
+│   ├── components/
+│   │   ├── composites/   # DoctorCard, ServiceCard, ReviewCard
+│   │   ├── layout/       # Header, Footer, FloatingCta
+│   │   ├── sections/     # Hero, Services, CTA и т.д.
+│   │   └── ui/          # Button, Input, Card, Badge
+│   ├── data/            # Услуги, врачи, отзывы, FAQ
+│   └── lib/             # theme, утилиты
+└── public/images/       # Логотип, фото
+```
+
+## Лицензия
+
+Шаблон для коммерческого использования.
