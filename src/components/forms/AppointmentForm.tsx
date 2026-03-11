@@ -117,10 +117,14 @@ export function AppointmentForm({
             </select>
           </div>
           <div>
-            <label className="block text-[var(--text-small)] font-medium text-foreground mb-1">
+            <label
+              htmlFor="appointment-time"
+              className="block text-[var(--text-small)] font-medium text-foreground mb-1"
+            >
               Удобное время
             </label>
             <input
+              id="appointment-time"
               {...register("time")}
               type="text"
               placeholder="Например: после 18:00"
@@ -128,10 +132,14 @@ export function AppointmentForm({
             />
           </div>
           <div>
-            <label className="block text-[var(--text-small)] font-medium text-foreground mb-1">
+            <label
+              htmlFor="appointment-comment"
+              className="block text-[var(--text-small)] font-medium text-foreground mb-1"
+            >
               Комментарий (необязательно)
             </label>
             <textarea
+              id="appointment-comment"
               {...register("comment")}
               rows={2}
               placeholder="Опишите вашу задачу"

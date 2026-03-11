@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { FloatingCta } from "@/components/layout/FloatingCta";
+import { LayoutSwitcher } from "@/components/layout/LayoutSwitcher";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
 import { AppointmentProvider } from "@/components/providers/AppointmentProvider";
 import { clinicConfig } from "../../clinic.config";
@@ -37,10 +35,7 @@ export default function RootLayout({
       <body className={`${manrope.variable} font-sans antialiased`}>
         <OrganizationSchema />
         <AppointmentProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <FloatingCta />
+          <LayoutSwitcher>{children}</LayoutSwitcher>
         </AppointmentProvider>
       </body>
     </html>

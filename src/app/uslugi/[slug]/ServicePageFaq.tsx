@@ -28,10 +28,11 @@ export function ServicePageFaq() {
       <Accordion.Root type="single" collapsible className="space-y-2">
         {faqItems.map((item, i) => (
           <Accordion.Item
-            key={i}
-            value={`item-${i}`}
-            className="rounded-[var(--radius-md)] bg-surface border border-border overflow-hidden"
-          >
+                key={i}
+                value={`item-${i}`}
+                className="rounded-[var(--radius-md)] bg-surface border border-border overflow-hidden faq-item"
+                data-testid="faq-item"
+              >
             <Accordion.Header>
               <Accordion.Trigger className="flex w-full items-center justify-between py-4 px-4 text-left font-medium text-foreground hover:bg-surface-alt transition-colors [&[data-state=open]>svg]:rotate-180">
                 {item.question}
@@ -51,7 +52,10 @@ export function ServicePageFaq() {
                 </svg>
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content className="px-4 pb-4 text-muted text-sm overflow-hidden">
+            <Accordion.Content
+                className="px-4 pb-4 text-muted text-sm overflow-hidden faq-answer"
+                data-testid="faq-answer"
+              >
               {item.answer}
             </Accordion.Content>
           </Accordion.Item>

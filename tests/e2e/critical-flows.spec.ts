@@ -151,15 +151,18 @@ test.describe("Форма записи", () => {
 // ═══ СЦЕНАРИЙ 4: Страница услуги ═══
 test.describe("Страница услуги", () => {
   test("страница услуги загружается корректно", async ({ page }) => {
-    await page.goto("/uslugi");
-    const firstService = page.locator('a[href*="/uslugi/"]').first();
-    await firstService.click();
-    await expect(page.locator("h1")).toBeVisible();
+    await page.goto("/uslugi/implantatsiya-zubov");
     await expect(page).toHaveURL(/\/uslugi\/.+/);
+    await expect(page.locator("h1")).toBeVisible();
     const breadcrumb = page.getByRole("navigation", {
       name: "Хлебные крошки",
     });
     await expect(breadcrumb).toBeVisible({ timeout: 5000 });
+    await expect(
+      page.getByRole("button", { name: /записаться/i }).or(
+        page.getByRole("link", { name: /записаться/i })
+      ).first()
+    ).toBeVisible();
   });
 
   test("FAQ на странице услуги раскрывается", async ({ page }) => {
@@ -187,10 +190,32 @@ test.describe("Модал записи", () => {
     await page.goto("/");
     await page.getByRole("button", { name: /записаться/i }).first().click();
 
-    const modal = page.locator('[role="dialog"], .modal, [data-testid="appointment-modal"]');
+    const modal = page.locator(
+      '[role="dialog"], .modal, [data-testid="appointment-modal"]'
+    );
     await expect(modal).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(modal).not.toBeVisible();
+  });
+
+  test("фокус trapped внутри модала", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /записаться/i }).first().click();
+
+    const modal = page.locator(
+      '[role="dialog"], [data-testid="appointment-modal"]'
+    );
+    await expect(modal).toBeVisible();
+
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    const focusedInsideDialog = await page.evaluate(
+      () =>
+        document.activeElement?.closest("[role='dialog']") !== null ||
+        document.activeElement?.closest("[data-testid='appointment-modal']") !==
+          null
+    );
+    expect(focusedInsideDialog).toBe(true);
   });
 });

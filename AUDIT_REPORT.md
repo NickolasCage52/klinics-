@@ -1,5 +1,7 @@
 # ФИНАЛЬНЫЙ ОТЧЁТ: Аудит, улучшение и тестирование сайта стоматологической клиники
 
+_Обновлено: март 2025 — полный цикл по мастер-промпту_
+
 ---
 
 ## РАЗДЕЛ A — АУДИТ: топ-15 найденных проблем
@@ -114,3 +116,27 @@ npm run test:ui     # Playwright UI
 2. **scrollable-region-focusable:** Добавить tabindex и keyboard-навигацию для каруселей.
 3. **link-in-text-block:** Сделать ссылки отличимыми не только по цвету (подчёркивание, иконки).
 4. **aria-prohibited-attr:** Проверить ARIA-атрибуты Radix/компонентов.
+
+---
+
+## ОБНОВЛЕНИЯ (март 2025)
+
+### Исправления по результатам тестов
+- **ServicePageFaq:** добавлены `data-testid="faq-item"`, `data-testid="faq-answer"` для E2E
+- **AppointmentForm:** `htmlFor`/`id` для полей «Удобное время» и «Комментарий» (a11y)
+- **critical-flows:** тест страницы услуги переведён на прямой переход на `/uslugi/implantatsiya-zubov`
+- **accessibility.spec:** timeout увеличен до 60s, `waitUntil: domcontentloaded`
+- **playwright.config:** webServer изменён на `npm run dev` (проект с output: export)
+- **Модал:** добавлен тест focus trap
+
+### Референсы
+Создан `REFERENCE_MATRIX.md` — матрица лучших решений из zub.ru, veronica.ru, jacksonfamilydental, lotusclinic и др.
+
+### Запуск тестов
+```bash
+npx playwright install   # при первом запуске или после обновления Playwright
+npm run test            # unit + E2E
+npm run test:unit       # только Vitest
+npm run test:e2e        # только Playwright (Chrome, Firefox, iPhone 14/SE)
+npm run test:a11y       # только accessibility
+```

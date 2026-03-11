@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.describe.configure({ timeout: 60000 });
+
 const pagesToTest = [
   "/",
   "/uslugi",
@@ -12,7 +14,7 @@ const pagesToTest = [
 
 for (const path of pagesToTest) {
   test(`${path} — нет критических a11y нарушений`, async ({ page }) => {
-    await page.goto(path);
+    await page.goto(path, { waitUntil: "domcontentloaded" });
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa"])

@@ -1,0 +1,84 @@
+/**
+ * Mini App Design Tokens
+ * Наследует brand-токены от сайта, переопределяет под Telegram
+ */
+
+.miniapp-root {
+  /* Brand цвета от сайта */
+  --ma-primary: var(--color-primary, #1a6b8a);
+  --ma-primary-dark: var(--color-primary-dark, #145870);
+  --ma-primary-light: var(--color-primary-light, rgba(26, 107, 138, 0.08));
+  --ma-accent: var(--color-accent, #f4a300);
+
+  /* Telegram theme colors */
+  --ma-bg: var(--tg-theme-bg-color, #ffffff);
+  --ma-bg-secondary: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  --ma-text: var(--tg-theme-text-color, #1f2937);
+  --ma-hint: var(--tg-theme-hint-color, #6b7280);
+  --ma-link: var(--tg-theme-link-color, #1a6b8a);
+  --ma-button: var(--tg-theme-button-color, #1a6b8a);
+  --ma-button-text: var(--tg-theme-button-text-color, #ffffff);
+
+  /* Mini App типографика */
+  --ma-text-display: clamp(22px, 6vw, 28px);
+  --ma-text-h1: clamp(18px, 5vw, 22px);
+  --ma-text-h2: clamp(16px, 4vw, 18px);
+  --ma-text-h3: 15px;
+  --ma-text-body: 15px;
+  --ma-text-sm: 13px;
+  --ma-text-xs: 11px;
+
+  /* Spacing */
+  --ma-page-px: 16px;
+  --ma-section-gap: 24px;
+  --ma-card-padding: 16px;
+  --ma-card-radius: 16px;
+  --ma-btn-height: 52px;
+  --ma-input-height: 52px;
+  --ma-nav-height: 64px;
+
+  /* Safe area (iOS) */
+  --ma-safe-bottom: max(env(safe-area-inset-bottom), 16px);
+
+  /* Shadows */
+  --ma-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --ma-shadow-bottom-nav: 0 -2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.miniapp-page {
+  padding-bottom: calc(var(--ma-nav-height) + var(--ma-safe-bottom));
+  min-height: 100dvh;
+  background: var(--ma-bg);
+}
+
+/* Skeleton loaders */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.ma-skeleton-line,
+.ma-skeleton-avatar,
+.ma-skeleton-icon,
+.ma-skeleton-btn,
+.ma-skeleton-card {
+  background: var(--ma-bg-secondary);
+  border-radius: 6px;
+  animation: skeleton-pulse 1.4s ease infinite;
+}
+
+.ma-skeleton-avatar {
+  border-radius: 50%;
+}
+
+.ma-skeleton-line {
+  height: 12px;
+}
+
+.ma-skeleton-line.ma-skeleton-wide {
+  width: 140px;
+}
+
+.ma-skeleton-line.ma-skeleton-narrow {
+  width: 80px;
+}
